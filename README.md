@@ -25,17 +25,17 @@ Veriler `Data` klasöründeki JSON dosyalarında saklanır; harici veritabanı k
 
 ## Ekran Görüntüleri
 
-![Destek özeti](docs/1.png)
+![Destek özeti](docs/screenshots/1.png)
 
-![Talepler](docs/2.png)
+![Talepler](docs/screenshots/2.png)
 
-![Talep detayı](docs/3.png)
+![Talep detayı](docs/screenshots/3.png)
 
-![Yeni talep](docs/4.png)
+![Yeni talep](docs/screenshots/4.png)
 
-![Bilgi bankası](docs/5.png)
+![Bilgi bankası](docs/screenshots/5.png)
 
-![Makale detayı](docs/6.png)
+![Makale detayı](docs/screenshots/6.png)
 
 ## Çalıştırma
 
