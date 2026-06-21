@@ -2,7 +2,7 @@
 
 Şirket içi IT destek süreçlerini yönetmek için geliştirilmiş bir web uygulamasıdır. Çalışanlar destek talebi oluşturabilir; destek ekibi talepleri listeleyip durumlarını güncelleyebilir. Sık sorulan sorular ise bilgi bankasında yer alır.
 
-**Canlı demo:** https://supporthelpdeskmvc.marcatsoftware.com
+**Canlı Websitesi:** https://supporthelpdeskmvc.marcatsoftware.com
 
 ## Uygulama Ne Yapar?
 
