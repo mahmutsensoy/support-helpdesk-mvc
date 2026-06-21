@@ -1,0 +1,42 @@
+@model Ticket
+@{
+    ViewData["Title"] = "Yeni Talep";
+}
+
+<a asp-action="Index" class="back-link">&larr; Taleplere dön</a>
+
+<div class="page-header">
+    <div>
+        <h1>Yeni Talep</h1>
+        <p class="page-desc">Destek talebi oluşturun</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+    <div class="panel-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Konu</label>
+                <input asp-for="Title" class="form-control" placeholder="Sorunu kısaca özetleyin" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Requester" class="form-label"></label>
+                <input asp-for="Requester" class="form-control" placeholder="Ad Soyad" />
+                <span asp-validation-for="Requester" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="5" placeholder="Sorunu detaylı açıklayın"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-corp-primary">Talebi Kaydet</button>
+            <a asp-action="Index" class="btn btn-corp-outline ms-1">İptal</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

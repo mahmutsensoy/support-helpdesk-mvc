@@ -1,0 +1,28 @@
+@model Ticket
+@{
+    ViewData["Title"] = $"Sil #{Model.Id:D4}";
+}
+
+<a asp-action="Index" class="back-link">&larr; Taleplere dön</a>
+
+<div class="panel" style="max-width: 520px;">
+    <div class="panel-header">Talep Silme Onayı</div>
+    <div class="panel-body">
+        <p class="mb-3" style="font-size: 0.9rem;">
+            <strong>#@Model.Id.ToString("D4")</strong> numaralı talebi kalıcı olarak silmek istediğinize emin misiniz?
+        </p>
+        <dl class="mb-0" style="font-size: 0.9rem;">
+            <dt class="text-muted small">Konu</dt>
+            <dd>@Model.Title</dd>
+            <dt class="text-muted small">Talep Eden</dt>
+            <dd class="mb-0">@Model.Requester</dd>
+        </dl>
+    </div>
+    <div class="panel-footer">
+        <form asp-action="Delete" method="post" class="d-inline">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-corp-outline btn-corp-sm text-danger">Evet, Sil</button>
+        </form>
+        <a asp-action="Index" class="btn btn-corp-outline btn-corp-sm ms-1">İptal</a>
+    </div>
+</div>

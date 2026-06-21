@@ -1,0 +1,56 @@
+@model IEnumerable<Ticket>
+@{
+    ViewData["Title"] = "Talepler";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Destek Talepleri</h1>
+        <p class="page-desc">Tüm açık ve kapalı taleplerin listesi</p>
+    </div>
+    <a asp-action="Create" class="btn btn-corp-primary">+ Yeni Talep</a>
+</div>
+
+<div class="panel">
+    @if (!Model.Any())
+    {
+        <div class="panel-body empty-state">Kayıtlı talep bulunmuyor.</div>
+    }
+    else
+    {
+        <div class="panel-body-flush table-responsive">
+            <table class="table corp-table mb-0">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Konu</th>
+                        <th>Talep Eden</th>
+                        <th>Durum</th>
+                        <th>Oluşturulma</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ticket in Model)
+                    {
+                        <tr>
+                            <td class="ticket-id">#@ticket.Id.ToString("D4")</td>
+                            <td><a asp-action="Details" asp-route-id="@ticket.Id">@ticket.Title</a></td>
+                            <td>@ticket.Requester</td>
+                            <td>
+                                <span class="@TicketStatusHelper.GetBadgeClass(ticket.Status)">
+                                    @TicketStatusHelper.GetLabel(ticket.Status)
+                                </span>
+                            </td>
+                            <td class="text-nowrap">@ticket.CreatedAt.ToString("dd.MM.yyyy")</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-corp-outline btn-corp-sm">Detay</a>
+                                <a asp-action="Edit" asp-route-id="@ticket.Id" class="btn btn-corp-outline btn-corp-sm">Düzenle</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

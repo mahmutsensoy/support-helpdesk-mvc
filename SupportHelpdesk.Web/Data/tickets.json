@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "VPN bağlantısı kurulamıyor",
+    "description": "Evden çalışırken VPN açılıyor ama şirket ağına erişemiyorum. Hata kodu görünmüyor.",
+    "requester": "Ayşe Yılmaz",
+    "status": 0,
+    "createdAt": "2026-06-18T09:15:00",
+    "updatedAt": null
+  },
+  {
+    "id": 2,
+    "title": "Outlook e-postalar senkronize olmuyor",
+    "description": "Son 2 gündür gelen kutusu güncellenmiyor. Web üzerinden mailler görünüyor.",
+    "requester": "Mehmet Kaya",
+    "status": 1,
+    "createdAt": "2026-06-17T14:30:00",
+    "updatedAt": "2026-06-18T10:00:00"
+  },
+  {
+    "id": 3,
+    "title": "Yazıcıdan çıktı alınamıyor",
+    "description": "3. kattaki HP yazıcıya gönderilen işler kuyrukta kalıyor, baskı başlamıyor.",
+    "requester": "Zeynep Demir",
+    "status": 0,
+    "createdAt": "2026-06-19T08:45:00",
+    "updatedAt": null
+  },
+  {
+    "id": 4,
+    "title": "Windows güncelleme sonrası yavaşlama",
+    "description": "Salı günkü güncellemeden sonra bilgisayar açılışta 5 dakika bekliyor.",
+    "requester": "Can Öztürk",
+    "status": 2,
+    "createdAt": "2026-06-15T11:20:00",
+    "updatedAt": "2026-06-16T16:40:00"
+  },
+  {
+    "id": 5,
+    "title": "Teams toplantısında ses gitmiyor",
+    "description": "Mikrofon seçili görünüyor ama karşı taraf beni duymuyor. Kulaklık değiştirdim, sorun devam ediyor.",
+    "requester": "Elif Arslan",
+    "status": 1,
+    "createdAt": "2026-06-20T13:10:00",
+    "updatedAt": "2026-06-20T14:05:00"
+  }
+]

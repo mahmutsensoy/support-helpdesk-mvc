@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "title": "VPN bağlantısı nasıl kurulur?",
+    "category": "Ağ",
+    "content": "Başlat menüsünden Cisco AnyConnect uygulamasını açın. Sunucu adresi olarak vpn.sirket.local girin. Kullanıcı adı ve şifrenizle giriş yapın. Bağlantı kurulduktan sonra ağ sürücülerine erişebilirsiniz. Sorun devam ederse bilgisayarı yeniden başlatıp tekrar deneyin.",
+    "createdAt": "2026-05-10T10:00:00"
+  },
+  {
+    "id": 2,
+    "title": "Outlook senkronizasyon sorunu",
+    "category": "E-posta",
+    "content": "Outlook'ta Dosya > Hesap Ayarları > Hesap Ayarları yolunu izleyin. Hesabınızı seçip Onar'a tıklayın. Onarım tamamlandıktan sonra Outlook'u kapatıp yeniden açın. Hâlâ güncellenmiyorsa OST dosyasını silmek gerekebilir; bu işlem için destek ekibine ticket açın.",
+    "createdAt": "2026-05-12T14:30:00"
+  },
+  {
+    "id": 3,
+    "title": "Ağ yazıcısına bağlanma",
+    "category": "Donanım",
+    "content": "Ayarlar > Bluetooth ve cihazlar > Yazıcılar ve tarayıcılar bölümünden yazıcı ekle'yi seçin. Ağ üzerindeki yazıcıyı bulun veya IP adresiyle manuel ekleyin. Sürücü otomatik yüklenmezse IT portalından model numarasına göre indirin.",
+    "createdAt": "2026-05-15T09:00:00"
+  },
+  {
+    "id": 4,
+    "title": "Şifre sıfırlama",
+    "category": "Hesap",
+    "content": "Giriş ekranında Şifremi unuttum bağlantısına tıklayın. Kurumsal e-posta adresinize gelen kodu girin. Yeni şifre en az 8 karakter, bir büyük harf ve bir rakam içermelidir. 90 günde bir şifre değişikliği zorunludur.",
+    "createdAt": "2026-05-18T11:15:00"
+  },
+  {
+    "id": 5,
+    "title": "Teams ses ve görüntü ayarları",
+    "category": "İletişim",
+    "content": "Teams'te sağ üstteki profil fotoğrafına tıklayıp Ayarlar > Cihazlar'a gidin. Doğru mikrofon ve hoparlörün seçili olduğundan emin olun. Test araması yaparak sesi kontrol edin. Bluetooth kulaklık kullanıyorsanız önce Windows ses ayarlarından varsayılan cihazı ayarlayın.",
+    "createdAt": "2026-05-20T16:45:00"
+  },
+  {
+    "id": 6,
+    "title": "Uzaktan masaüstü (RDP) kullanımı",
+    "category": "Ağ",
+    "content": "Ofis dışından sunucuya bağlanmak için VPN'i önce açmanız gerekir. Uzak Masaüstü Bağlantısı uygulamasında sunucu adını girin. Kullanıcı adınız DOMAIN\\kullaniciadi formatında olmalıdır. Bağlantı reddedilirse hesabınızın RDP izni olup olmadığını kontrol edin.",
+    "createdAt": "2026-05-22T08:30:00"
+  },
+  {
+    "id": 7,
+    "title": "Disk alanı temizleme",
+    "category": "Sistem",
+    "content": "Disk Temizleme aracını çalıştırın ve geçici dosyaları silin. İndirilenler klasöründeki eski dosyaları gözden geçirin. OneDrive'da Dosyaları İste seçeneğiyle yerel kopyaları azaltabilirsiniz. C diskinde 10 GB'dan az boş alan kaldığında performans düşer.",
+    "createdAt": "2026-05-25T13:00:00"
+  }
+]

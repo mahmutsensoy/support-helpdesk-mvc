@@ -1,0 +1,34 @@
+@model Ticket
+@{
+    ViewData["Title"] = $"Talep #{Model.Id:D4}";
+}
+
+<a asp-action="Index" class="back-link">&larr; Taleplere dön</a>
+
+<div class="panel">
+    <div class="panel-header d-flex justify-content-between align-items-center">
+        <span>Talep #@Model.Id.ToString("D4") &mdash; @Model.Title</span>
+        <span class="@TicketStatusHelper.GetBadgeClass(Model.Status)">
+            @TicketStatusHelper.GetLabel(Model.Status)
+        </span>
+    </div>
+    <div class="panel-body">
+        <dl class="row detail-grid mb-0">
+            <dt class="col-sm-3">Talep Eden</dt>
+            <dd class="col-sm-9">@Model.Requester</dd>
+            <dt class="col-sm-3">Oluşturulma</dt>
+            <dd class="col-sm-9">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+            @if (Model.UpdatedAt.HasValue)
+            {
+                <dt class="col-sm-3">Son Güncelleme</dt>
+                <dd class="col-sm-9">@Model.UpdatedAt.Value.ToString("dd.MM.yyyy HH:mm")</dd>
+            }
+            <dt class="col-sm-3">Açıklama</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+        </dl>
+    </div>
+    <div class="panel-footer">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-corp-primary btn-corp-sm">Düzenle</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-corp-outline btn-corp-sm text-danger">Sil</a>
+    </div>
+</div>

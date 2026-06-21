@@ -1,0 +1,48 @@
+@model Ticket
+@{
+    ViewData["Title"] = $"Düzenle #{Model.Id:D4}";
+}
+
+<a asp-action="Details" asp-route-id="@Model.Id" class="back-link">&larr; Talebe dön</a>
+
+<div class="page-header">
+    <div>
+        <h1>Talep Düzenle</h1>
+        <p class="page-desc">#@Model.Id.ToString("D4") &mdash; @Model.Title</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+    <div class="panel-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedAt" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Konu</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Requester" class="form-label"></label>
+                <input asp-for="Requester" class="form-control" />
+                <span asp-validation-for="Requester" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label">Durum</label>
+                <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<TicketStatus>()"></select>
+            </div>
+            <button type="submit" class="btn btn-corp-primary">Güncelle</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-corp-outline ms-1">İptal</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

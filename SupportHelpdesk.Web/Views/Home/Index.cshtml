@@ -1,0 +1,79 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Özet";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Destek Özeti</h1>
+        <p class="page-desc">Güncel talep durumu ve son aktiviteler</p>
+    </div>
+    <a asp-controller="Tickets" asp-action="Create" class="btn btn-corp-primary">+ Yeni Talep</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card stat-open">
+            <div class="stat-label">Açık Talepler</div>
+            <div class="stat-value">@Model.OpenCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-progress">
+            <div class="stat-label">İşlemde</div>
+            <div class="stat-value">@Model.InProgressCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-closed">
+            <div class="stat-label">Kapalı</div>
+            <div class="stat-value">@Model.ClosedCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">Son Talepler</div>
+    @if (Model.RecentTickets.Count == 0)
+    {
+        <div class="panel-body empty-state">Henüz kayıtlı talep bulunmuyor.</div>
+    }
+    else
+    {
+        <div class="panel-body-flush table-responsive">
+            <table class="table corp-table mb-0">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Konu</th>
+                        <th>Talep Eden</th>
+                        <th>Durum</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ticket in Model.RecentTickets)
+                    {
+                        <tr>
+                            <td class="ticket-id">#@ticket.Id.ToString("D4")</td>
+                            <td>
+                                <a asp-controller="Tickets" asp-action="Details" asp-route-id="@ticket.Id">@ticket.Title</a>
+                            </td>
+                            <td>@ticket.Requester</td>
+                            <td>
+                                <span class="@TicketStatusHelper.GetBadgeClass(ticket.Status)">
+                                    @TicketStatusHelper.GetLabel(ticket.Status)
+                                </span>
+                            </td>
+                            <td class="text-nowrap">@ticket.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="panel-footer">
+            <a asp-controller="Tickets" asp-action="Index" class="btn btn-corp-outline btn-corp-sm">Tüm Talepler</a>
+            <a asp-controller="Knowledge" asp-action="Index" class="btn btn-corp-outline btn-corp-sm ms-1">Bilgi Bankası</a>
+        </div>
+    }
+</div>

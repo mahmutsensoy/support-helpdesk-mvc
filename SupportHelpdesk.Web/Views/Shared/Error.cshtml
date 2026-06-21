@@ -1,0 +1,18 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<div class="panel" style="max-width: 520px; margin: 2rem auto;">
+    <div class="panel-header">Bir hata oluştu</div>
+    <div class="panel-body">
+        <p class="mb-0">İşleminiz sırasında beklenmeyen bir sorun oluştu. Lütfen daha sonra tekrar deneyin.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="text-muted small mt-3 mb-0">Referans: <code>@Model.RequestId</code></p>
+        }
+    </div>
+    <div class="panel-footer">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-corp-outline btn-corp-sm">Ana sayfaya dön</a>
+    </div>
+</div>

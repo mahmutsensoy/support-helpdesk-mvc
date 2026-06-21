@@ -1,0 +1,16 @@
+@model Article
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<a asp-action="Index" class="back-link">&larr; Bilgi bankasına dön</a>
+
+<div class="panel">
+    <div class="panel-body" style="padding: 1.5rem 1.75rem;">
+        <span class="category-badge">@Model.Category</span>
+        <h1 class="h4 fw-semibold mt-2 mb-1">@Model.Title</h1>
+        <p class="article-meta mb-3">@Model.CreatedAt.ToString("dd MMMM yyyy")</p>
+        <hr style="border-color: var(--corp-border);" />
+        <div class="article-content">@Model.Content</div>
+    </div>
+</div>

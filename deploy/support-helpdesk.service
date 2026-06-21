@@ -1,0 +1,17 @@
+[Unit]
+Description=Support Helpdesk MVC - supporthelpdeskmvc.marcatsoftware.com
+After=network.target
+
+[Service]
+Type=notify
+WorkingDirectory=/var/www/supporthelpdeskmvc.marcatsoftware.com
+ExecStart=/usr/bin/dotnet /var/www/supporthelpdeskmvc.marcatsoftware.com/SupportHelpdesk.Web.dll
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+@model IEnumerable<Article>
+@{
+    ViewData["Title"] = "Bilgi Bankası";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Bilgi Bankası</h1>
+        <p class="page-desc">Sık karşılaşılan sorunlar ve çözüm adımları</p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="panel">
+        <div class="panel-body empty-state">Henüz makale eklenmemiş.</div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var article in Model)
+        {
+            <div class="col-md-6">
+                <div class="kb-card">
+                    <span class="category-badge">@article.Category</span>
+                    <h2 class="kb-title mt-2 mb-0">
+                        <a asp-action="Details" asp-route-id="@article.Id">@article.Title</a>
+                    </h2>
+                    <p class="kb-excerpt mb-0">
+                        @(article.Content.Length > 140 ? article.Content[..140] + "..." : article.Content)
+                    </p>
+                </div>
+            </div>
+        }
+    </div>
+}
